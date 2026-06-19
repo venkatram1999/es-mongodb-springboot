@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  # MONGODB CONFIG
+  # Change only the database name if needed
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: esdemo         # your MongoDB database name
+      # uri: mongodb://localhost:27017/esdemo   # OR use this single line
+
+  # ELASTICSEARCH CONFIG
+  # Point to your local ES zip installation
+  # Default ES port is always 9200
+  elasticsearch:
+    uris: http://localhost:9200
+    # If you enabled security in elasticsearch.yml, add these:
+    # username: elastic
+    # password: yourpassword
+    connection-timeout: 5s
+    socket-timeout: 30s
+
+
+# Logging
+
+logging:
+  level:
+    org.springframework.data.elasticsearch: DEBUG
+    com.example.esdemo: DEBUG
